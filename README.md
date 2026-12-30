@@ -8,17 +8,28 @@ Jupyter notebooks and helper library for HF propagation research using IONIS dat
 
 ## What's Inside
 
-**175+ million propagation signatures** spanning 18 years (2008-2026), ready for analysis:
+**175 million propagation signatures** (the published version 1 dataset), ready for analysis:
 
 | Dataset | Signatures | Source | SNR Type |
 |---------|------------|--------|----------|
-| WSPR | 93.6M | 10.8B WSPR spots | Measured (-30 to +20 dB) |
-| RBN | 67.3M | 2.2B CW/RTTY spots | Real measured (8-29 dB) |
-| Contest | 5.7M | 234M SSB/RTTY QSOs | Anchored (+10/0 dB) |
-| PSKR | Growing | PSK Reporter MQTT | Measured (-34 to +38 dB) |
-| DXpedition | 260K | 3.9M rare-grid paths | Real measured |
+| WSPR | 93.6M | 8.91B WSPR spots | Measured (-30 to +20 dB) |
+| RBN | 67.3M | 1.17B CW/RTTY spots | Real measured (8-29 dB) |
+| Contest | 5.7M | 31.1M SSB/RTTY QSOs | Anchored (+10/0 dB) |
+| PSKR | 8.4M | 94.7M PSK Reporter spots | Measured (-34 to +38 dB) |
+| DXpedition | 260K | 3.1M rare-grid spots | Real measured |
 
 Plus solar indices (1932-2026), DSCOVR solar wind, and IRI-2020 ionospheric atlas.
+
+**Two limits to know before you use them:**
+- **Signatures hold only what was heard.** A closed path leaves no signature, so they can't show how often a path was
+  open. Don't read the reliability column as a probability of opening.
+- **They predate the December 2026 data rebuild.** The raw and cleaned layers have since been rebuilt and audited
+  ([ionis-core](https://github.com/IONIS-AI/ionis-core)); version 1 has not been rebuilt from them.
+
+Notebook 10 queries the V22-gamma model. V22-gamma does not generalise to independent data: on 8,366,893 PSK Reporter paths it was never trained
+on, its correlation with the observed SNR is +0.021 (+0.459 on a split of its own training sources). Treat its predictions as
+experimental. The next model, V28-Spectre, has not been trained yet. Details:
+[ionis-training](https://github.com/IONIS-AI/ionis-training).
 
 ## Quick Start
 
